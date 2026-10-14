@@ -18,3 +18,7 @@ Week 1 focus: core networking concepts, tested hands-on rather than just read.
 **Diagnosis:** Used `Get-NetConnectionProfile` in PowerShell to confirm the real network adapter was healthy (`IPv4Connectivity: Internet`), which proved the fault was isolated to WSL's internal virtual network, not the actual internet connection.
 
 **Fix:** Created a `.wslconfig` file in the Windows user folder with:
+```
+[wsl2]
+networkingMode=mirrored
+```
